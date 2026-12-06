@@ -16,15 +16,15 @@ Click **Start** and your files and app icons assemble into a little figure that 
 
 ## Download
 
-<a href="https://github.com/jiafufang63-cpu/DesktopDance/releases/download/mac-v1.0/DesktopDance-mac.zip"><img src="docs/download-mac-en.svg" width="260" alt="Download for Mac"></a>
+<a href="https://github.com/phgbd2zsz4-afk/ikun/releases/download/mac-v1.0/DesktopDance-mac.zip"><img src="docs/download-mac-en.svg" width="260" alt="Download for Mac"></a>
 &nbsp;&nbsp;
-<a href="https://github.com/jiafufang63-cpu/DesktopDance/releases/download/win-v1.0/DesktopDance-win.exe"><img src="docs/download-win-en.svg" width="260" alt="Download for Windows"></a>
+<a href="https://github.com/phgbd2zsz4-afk/ikun/releases/download/win-v1.0/DesktopDance-win.exe"><img src="docs/download-win-en.svg" width="260" alt="Download for Windows"></a>
 
 Click a button and the download starts. No sign-up, no login.
 
 - **Not sure which computer you have?** An Apple logo in the top-left corner of the screen means Mac; a four-square logo at the bottom of the screen means Windows.
 - **Mac** needs macOS 14.2 or later. To check: click the Apple logo in the top-left corner → "About This Mac".
-- **Windows** needs 64-bit Windows 10 or Windows 11. It has been tested by hand on a Windows 10 laptop, and every build is run automatically (start, every control, restore) on a machine of the Windows 11 generation. It has not been tried by hand on a Windows 11 PC yet, so if you hit a problem please [tell me here](https://github.com/jiafufang63-cpu/DesktopDance/issues/new) (needs a free GitHub account).
+- **Windows** needs 64-bit Windows 10 or Windows 11. It has been tested by hand on a Windows 10 laptop, and every build is run automatically (start, every control, restore) on a machine of the Windows 11 generation. It has not been tried by hand on a Windows 11 PC yet, so if you hit a problem please [tell me here](https://github.com/phgbd2zsz4-afk/ikun/issues/new) (needs a free GitHub account).
 
 The app's own window is available in English and Chinese on both Mac and Windows. It follows your system language the first time; you can switch at the bottom of the window (**Language**).
 
@@ -77,7 +77,7 @@ On some computers you get the "Open File - Security Warning" window below instea
 
 Done. From now on, just double-click the file; this prompt normally does not come back. Nothing is installed; you can move the file somewhere else (for example onto your desktop); and if you no longer want it, just delete the file.
 
-> Nothing appeared after double-clicking? Wait ten seconds, then check the taskbar at the bottom of the screen for `DesktopDance`. Some antivirus programs block new unsigned apps; if yours shows a message, choose "Allow". If it still does not work, please [tell me here](https://github.com/jiafufang63-cpu/DesktopDance/issues/new).
+> Nothing appeared after double-clicking? Wait ten seconds, then check the taskbar at the bottom of the screen for `DesktopDance`. Some antivirus programs block new unsigned apps; if yours shows a message, choose "Allow". If it still does not work, please [tell me here](https://github.com/phgbd2zsz4-afk/ikun/issues/new).
 
 ## How to play
 

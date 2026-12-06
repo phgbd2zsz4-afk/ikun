@@ -15,8 +15,8 @@
 
 需要 64 位的 Windows 10（1809 或更新）或 Windows 11。
 
-1. 点这里直接下载：[DesktopDance-win.exe](https://github.com/jiafufang63-cpu/DesktopDance/releases/download/win-v1.0/DesktopDance-win.exe)
-   （或者到本仓库的 [Releases](https://github.com/jiafufang63-cpu/DesktopDance/releases) 页面找 `DesktopDance-win.exe`）。
+1. 点这里直接下载：[DesktopDance-win.exe](https://github.com/phgbd2zsz4-afk/ikun/releases/download/win-v1.0/DesktopDance-win.exe)
+   （或者到本仓库的 [Releases](https://github.com/phgbd2zsz4-afk/ikun/releases) 页面找 `DesktopDance-win.exe`）。
 2. 文件大约 60～80 MB——里面自带了运行库，所以**不用**另外安装 .NET 之类的东西。放在哪个文件夹都行。
 
 ## 第一次打开

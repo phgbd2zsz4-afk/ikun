@@ -3,7 +3,7 @@
 这份是给愿意在自己的 Windows 电脑上帮忙测试的人看的。Windows 版目前只在作者的一台 Windows 10 笔记本上跑过，Windows 11 还没有人试过。
 照着编号往下做，每一步写了「应该看到什么」。
 哪一步不对，记下编号，最后按第 9 步把东西发回来。
-「发回来」= 在本仓库 [提一个 Issue](https://github.com/jiafufang63-cpu/DesktopDance/issues/new) 贴上。
+「发回来」= 在本仓库 [提一个 Issue](https://github.com/phgbd2zsz4-afk/ikun/issues/new) 贴上。
 
 **放心试：程序不会动桌面上的任何东西。任何时候觉得不对，按 `Esc`；再不行就在任务管理器里结束 `DesktopDance-win.exe`，桌面会原样回来。**
 
