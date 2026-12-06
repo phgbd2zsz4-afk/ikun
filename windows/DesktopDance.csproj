@@ -33,4 +33,11 @@
     <EmbeddedResource Include="..\motion\basketball-motion.json" LogicalName="basketball-motion.json" Link="basketball-motion.json" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- 仓库根目录里有 background.png 时，复制到 exe 旁边：跳舞期间用它当桌面背景（没有就照常用系统壁纸） -->
+    <None Include="..\background.png" Link="background.png" Condition="Exists('..\background.png')"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"
+          ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
 </Project>

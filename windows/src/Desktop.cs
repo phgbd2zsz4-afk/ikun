@@ -630,9 +630,41 @@ namespace DesktopDance
     /// <summary>
     /// 遮罩用的壁纸。只读：从系统设置里读壁纸文件路径和铺法（填充/适应/拉伸/平铺/居中/跨区），
     /// 自己照样铺一张和主屏一样大的图。从不调用任何「设置壁纸」的接口。
+    /// 程序所在的文件夹里放了 background.png（或 .jpg / .jpeg / .bmp）时，跳舞期间改用这张图当桌面背景：
+    /// 遮罩铺满整个主屏，所以看到的就是换了背景；舞台一撤，原来的壁纸原样露出来——系统壁纸从头到尾没被改过，
+    /// 程序被强制结束也不会留下一张换掉的壁纸。
     /// </summary>
     public static class Wallpaper
     {
+        static readonly string[] BackgroundNames = { "background.png", "background.jpg", "background.jpeg", "background.bmp" };
+
+        /// <summary>程序所在文件夹里的 background 图片；没有就返回 null。</summary>
+        public static string? FindCustomBackground()
+        {
+            var dirs = new List<string>();
+            try { dirs.Add(AppContext.BaseDirectory); } catch { }
+            try
+            {
+                string? exe = Environment.ProcessPath;
+                string? d = exe != null ? System.IO.Path.GetDirectoryName(exe) : null;
+                if (!string.IsNullOrEmpty(d)) dirs.Add(d);
+            }
+            catch { }
+            foreach (string dir in dirs)
+            {
+                foreach (string name in BackgroundNames)
+                {
+                    try
+                    {
+                        string p = System.IO.Path.Combine(dir, name);
+                        if (File.Exists(p)) return p;
+                    }
+                    catch { }
+                }
+            }
+            return null;
+        }
+
         public static void Compose(LoadResult r)
         {
             ScreenInfo sc = r.Screen;
@@ -653,6 +685,24 @@ namespace DesktopDance
             }
             catch { }
             r.CurtainColor = bg;
+
+            // 程序文件夹里有 background 图片：跳舞期间用它当背景（按「填充」铺满主屏）
+            string? custom = FindCustomBackground();
+            if (custom != null)
+            {
+                try
+                {
+                    BitmapSource cimg = ReadImage(custom);
+                    string chow = Paint(r, cimg, 10, false, bg);
+                    r.CurtainNote = "遮罩：程序文件夹里的背景图 " + System.IO.Path.GetFileName(custom) + "（" + chow + "）";
+                    r.Diag.Add("背景图：" + custom + "，" + cimg.PixelWidth + "x" + cimg.PixelHeight + "，铺法 " + chow + "（跳舞期间代替壁纸，系统壁纸不改）");
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    r.Diag.Add("背景图读不了，改用系统壁纸：" + custom + "，" + ex.GetType().Name + " " + ex.Message);
+                }
+            }
 
             // 壁纸文件和铺法
             string path = "";
@@ -697,6 +747,14 @@ namespace DesktopDance
                 return;
             }
 
+            BitmapSource img = ReadImage(path);
+            string how = Paint(r, img, style, tile, bg);
+            r.CurtainNote = "遮罩：壁纸文件（" + how + "）";
+            r.Diag.Add("壁纸：" + path + "，" + img.PixelWidth + "x" + img.PixelHeight + "，铺法 " + how + "（WallpaperStyle=" + style + "，Tile=" + (tile ? 1 : 0) + "）");
+        }
+
+        static BitmapSource ReadImage(string path)
+        {
             BitmapSource img;
             using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
             {
@@ -704,8 +762,15 @@ namespace DesktopDance
                 img = dec.Frames[0];
                 img.Freeze();
             }
+            if (img.PixelWidth < 1 || img.PixelHeight < 1) throw new InvalidDataException("图片尺寸为 0");
+            return img;
+        }
+
+        /// <summary>按 Windows 的铺法把图铺成一张和主屏一样大的遮罩，放进 r.Curtain；返回铺法的中文名。</summary>
+        static string Paint(LoadResult r, BitmapSource img, int style, bool tile, Color bg)
+        {
+            ScreenInfo sc = r.Screen;
             double iw = img.PixelWidth, ih = img.PixelHeight;
-            if (iw < 1 || ih < 1) throw new InvalidDataException("壁纸尺寸为 0");
             double mw = sc.MonW, mh = sc.MonH;
 
             var dv = new DrawingVisual();
@@ -760,8 +825,7 @@ namespace DesktopDance
             rtb.Render(dv);
             rtb.Freeze();
             r.Curtain = rtb;
-            r.CurtainNote = "遮罩：壁纸文件（" + how + "）";
-            r.Diag.Add("壁纸：" + path + "，" + (int)iw + "x" + (int)ih + "，铺法 " + how + "（WallpaperStyle=" + style + "，Tile=" + (tile ? 1 : 0) + "）");
+            return how;
         }
     }
 }
